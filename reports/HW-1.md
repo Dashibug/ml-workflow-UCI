@@ -51,8 +51,11 @@ python -m src.evaluate --config configs/experiment.yaml
 
 Скриншот 1 - успешный запуск тестов (6 passed):
 ![alt text](HW-1_screenshots/image.png)
+![alt text](HW-1_screenshots/image.png)
 
 Скриншот 2 - обучение обеих моделей и сравнение ROC-AUC:
+![alt text](HW-1_screenshots/image-1.png)
+![alt text](HW-1_screenshots/image-2.png)
 ![alt text](HW-1_screenshots/image-1.png)
 ![alt text](HW-1_screenshots/image-2.png)
 
