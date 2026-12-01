@@ -1,4 +1,5 @@
 """Compare validation scores and show which experiment to evaluate on UCI test."""
+
 from __future__ import annotations
 
 import argparse
@@ -16,7 +17,9 @@ def compare(artifacts_dir: Path = ARTIFACTS_DIR) -> list[dict]:
     print(f"{'EXPERIMENT':40s} {'ROC-AUC':>9s} {'F1':>9s} {'ACCURACY':>9s}")
     print("-" * 72)
     for row in results:
-        print(f"{row['experiment_name']:40s} {row['roc_auc']:9.4f} {row['f1']:9.4f} {row['accuracy']:9.4f}")
+        print(
+            f"{row['experiment_name']:40s} {row['roc_auc']:9.4f} {row['f1']:9.4f} {row['accuracy']:9.4f}"
+        )
     print(f"\nBest by validation ROC-AUC: {results[0]['experiment_name']}")
     print("Evaluate that model only on the official test after final selection.")
     return results

@@ -1,8 +1,13 @@
 from __future__ import annotations
 
 from sklearn.metrics import (
-    accuracy_score, confusion_matrix, f1_score, log_loss,
-    precision_score, recall_score, roc_auc_score,
+    accuracy_score,
+    confusion_matrix,
+    f1_score,
+    log_loss,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
 
 

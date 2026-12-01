@@ -1,4 +1,5 @@
 """загружаем и делим UCI Adult data"""
+
 from __future__ import annotations
 
 import argparse
@@ -11,8 +12,13 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from src.common import (
-    CATEGORICAL_COLUMNS, DATA_DIR, NUMERIC_COLUMNS, PROCESSED_DIR, RAW_DIR,
-    TARGET, file_sha256, write_json,
+    CATEGORICAL_COLUMNS,
+    NUMERIC_COLUMNS,
+    PROCESSED_DIR,
+    RAW_DIR,
+    TARGET,
+    file_sha256,
+    write_json,
 )
 
 SOURCE_URL = "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/"
@@ -21,9 +27,21 @@ SOURCES = {
     "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05",
 }
 RAW_COLUMNS = [
-    "age", "workclass", "fnlwgt", "education", "education_num", "marital_status",
-    "occupation", "relationship", "race", "sex", "capital_gain", "capital_loss",
-    "hours_per_week", "native_country", "income",
+    "age",
+    "workclass",
+    "fnlwgt",
+    "education",
+    "education_num",
+    "marital_status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "capital_gain",
+    "capital_loss",
+    "hours_per_week",
+    "native_country",
+    "income",
 ]
 
 
@@ -67,7 +85,7 @@ def parse_adult(path: Path, *, is_test: bool) -> pd.DataFrame:
         path,
         names=RAW_COLUMNS,
         header=None,
-        skiprows=1 if is_test else 0,  
+        skiprows=1 if is_test else 0,
         skipinitialspace=True,
         na_values=["?", "", " ?"],
         keep_default_na=True,
@@ -94,8 +112,11 @@ def prepare(raw_dir: Path, output_dir: Path, *, seed: int, val_size: float, down
     raw_train = parse_adult(raw_dir / "adult.data", is_test=False)
     raw_test = parse_adult(raw_dir / "adult.test", is_test=True)
     train, val = train_test_split(
-        raw_train, test_size=val_size, stratify=raw_train[TARGET],
-        random_state=seed, shuffle=True,
+        raw_train,
+        test_size=val_size,
+        stratify=raw_train[TARGET],
+        random_state=seed,
+        shuffle=True,
     )
     output_dir.mkdir(parents=True, exist_ok=True)
     splits = {"train": train, "val": val, "test": raw_test}
@@ -111,7 +132,9 @@ def prepare(raw_dir: Path, output_dir: Path, *, seed: int, val_size: float, down
         "raw_sha256": {name: file_sha256(raw_dir / name) for name in SOURCES},
         "split_sha256": {name: file_sha256(output_dir / f"{name}.csv") for name in splits},
         "counts": {name: len(frame) for name, frame in splits.items()},
-        "positive_rates": {name: round(float(frame[TARGET].mean()), 6) for name, frame in splits.items()},
+        "positive_rates": {
+            name: round(float(frame[TARGET].mean()), 6) for name, frame in splits.items()
+        },
     }
     write_json(metadata, output_dir / "data_info.json")
     return metadata
@@ -123,10 +146,17 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=PROCESSED_DIR)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--val-size", type=float, default=0.2)
-    parser.add_argument("--skip-download", action="store_true", help="Use local adult.data and adult.test")
+    parser.add_argument(
+        "--skip-download", action="store_true", help="Use local adult.data and adult.test"
+    )
     args = parser.parse_args()
-    prepare(args.raw_dir, args.output_dir, seed=args.seed,
-            val_size=args.val_size, download=not args.skip_download)
+    prepare(
+        args.raw_dir,
+        args.output_dir,
+        seed=args.seed,
+        val_size=args.val_size,
+        download=not args.skip_download,
+    )
     print("Prepared splits and data_info.json successfully.")
 
 

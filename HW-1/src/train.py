@@ -9,14 +9,19 @@ import joblib
 import pandas as pd
 
 from src.common import (
-    ARTIFACTS_DIR, PROCESSED_DIR, file_sha256, load_config, read_json, write_json,
+    ARTIFACTS_DIR,
+    PROCESSED_DIR,
+    file_sha256,
+    load_config,
+    write_json,
 )
 from src.metrics import calculate_metrics
 from src.modeling import make_pipeline, split_xy
 
 
-def train(config_path: Path, *, data_dir: Path = PROCESSED_DIR,
-          artifacts_dir: Path = ARTIFACTS_DIR) -> Path:
+def train(
+    config_path: Path, *, data_dir: Path = PROCESSED_DIR, artifacts_dir: Path = ARTIFACTS_DIR
+) -> Path:
     config = load_config(config_path)
     train_path, val_path = data_dir / "train.csv", data_dir / "val.csv"
     if not train_path.exists() or not val_path.exists():
@@ -38,17 +43,22 @@ def train(config_path: Path, *, data_dir: Path = PROCESSED_DIR,
     joblib.dump(pipeline, run_dir / "model.joblib")
     shutil.copyfile(config_path, run_dir / "config.yaml")
     write_json(metrics, run_dir / "val_metrics.json")
-    write_json({
-        "python_dependencies": {
-            name: version(name) for name in
-            ("numpy", "pandas", "scikit-learn", "scipy", "joblib", "PyYAML")
+    write_json(
+        {
+            "python_dependencies": {
+                name: version(name)
+                for name in ("numpy", "pandas", "scikit-learn", "scipy", "joblib", "PyYAML")
+            },
+            "input_sha256": {
+                "train.csv": file_sha256(train_path),
+                "val.csv": file_sha256(val_path),
+            },
         },
-        "input_sha256": {
-            "train.csv": file_sha256(train_path),
-            "val.csv": file_sha256(val_path),
-        },
-    }, run_dir / "run_info.json")
-    print(f"Trained {config['experiment_name']} — val ROC-AUC={metrics['roc_auc']:.4f}, F1={metrics['f1']:.4f}")
+        run_dir / "run_info.json",
+    )
+    print(
+        f"Trained {config['experiment_name']} — val ROC-AUC={metrics['roc_auc']:.4f}, F1={metrics['f1']:.4f}"
+    )
     print(f"Saved model, metrics, config, run info to {run_dir}")
     return run_dir
 

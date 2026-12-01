@@ -1,4 +1,5 @@
 """Offline tests"""
+
 from __future__ import annotations
 
 import json
@@ -20,23 +21,32 @@ def create_raw_data(raw_dir: Path, n_train: int = 100, n_test: int = 40) -> None
         income = ">50K" if i % 3 == 0 else "<=50K"
         if is_test:
             income += "."
-        return ", ".join([
-            str(18 + i % 50), "?" if i % 11 == 0 else "Private",
-            str(100000 + 5 * i), "Bachelors" if i % 3 == 0 else "HS-grad",
-            str(13 if i % 3 == 0 else 9),
-            "Married-civ-spouse" if i % 2 else "Never-married",
-            "?" if i % 9 == 0 else "Adm-clerical", "Not-in-family",
-            "Other", "Male" if i % 2 else "Female", str(100 * (i % 5)),
-            "0", str(20 + i % 40), "?" if i % 8 == 0 else "United-States",
-            income,
-        ])
+        return ", ".join(
+            [
+                str(18 + i % 50),
+                "?" if i % 11 == 0 else "Private",
+                str(100000 + 5 * i),
+                "Bachelors" if i % 3 == 0 else "HS-grad",
+                str(13 if i % 3 == 0 else 9),
+                "Married-civ-spouse" if i % 2 else "Never-married",
+                "?" if i % 9 == 0 else "Adm-clerical",
+                "Not-in-family",
+                "Other",
+                "Male" if i % 2 else "Female",
+                str(100 * (i % 5)),
+                "0",
+                str(20 + i % 40),
+                "?" if i % 8 == 0 else "United-States",
+                income,
+            ]
+        )
 
     (raw_dir / "adult.data").write_text(
         "\n".join(row(i, False) for i in range(n_train)) + "\n", encoding="utf-8"
     )
     (raw_dir / "adult.test").write_text(
-        "|1x3 Cross validator\n" +
-        "\n".join(row(i, True) for i in range(n_test)) + "\n", encoding="utf-8"
+        "|1x3 Cross validator\n" + "\n".join(row(i, True) for i in range(n_test)) + "\n",
+        encoding="utf-8",
     )
 
 
@@ -90,7 +100,9 @@ def test_bad_config_is_rejected(tmp_path: Path):
 
 def test_unexpected_target_is_rejected(tmp_path: Path):
     path = tmp_path / "adult.data"
-    path.write_text("1, Private, 10, HS-grad, 9, Never-married, Sales, Own-child, White, Male, 0, 0, 30, United-States, invalid\n")
+    path.write_text(
+        "1, Private, 10, HS-grad, 9, Never-married, Sales, Own-child, White, Male, 0, 0, 30, United-States, invalid\n"
+    )
     with pytest.raises(ValueError, match="Unexpected"):
         parse_adult(path, is_test=False)
 
@@ -98,7 +110,9 @@ def test_unexpected_target_is_rejected(tmp_path: Path):
 def test_compare_validation_runs(tmp_path: Path):
     from src.compare import compare
 
-    raw_dir, processed_dir, artifact_dir = (tmp_path / name for name in ("raw", "processed", "artifacts"))
+    raw_dir, processed_dir, artifact_dir = (
+        tmp_path / name for name in ("raw", "processed", "artifacts")
+    )
     create_raw_data(raw_dir)
     prepare(raw_dir, processed_dir, seed=42, val_size=0.2, download=False)
     for name in ("baseline", "experiment"):

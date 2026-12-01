@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import numpy as np
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.impute import SimpleImputer
@@ -12,18 +11,25 @@ from src.common import CATEGORICAL_COLUMNS, FEATURE_COLUMNS, NUMERIC_COLUMNS, TA
 
 
 def make_pipeline(config: dict) -> Pipeline:
-    numeric = Pipeline([
-        ("impute", SimpleImputer(strategy="median")),
-        ("scale", StandardScaler()),
-    ])
-    categorical = Pipeline([
-        ("impute", SimpleImputer(strategy="most_frequent")),
-        ("one_hot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
-    ])
-    preprocess = ColumnTransformer([
-        ("numerical", numeric, NUMERIC_COLUMNS),
-        ("categorical", categorical, CATEGORICAL_COLUMNS),
-    ], remainder="drop")
+    numeric = Pipeline(
+        [
+            ("impute", SimpleImputer(strategy="median")),
+            ("scale", StandardScaler()),
+        ]
+    )
+    categorical = Pipeline(
+        [
+            ("impute", SimpleImputer(strategy="most_frequent")),
+            ("one_hot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+        ]
+    )
+    preprocess = ColumnTransformer(
+        [
+            ("numerical", numeric, NUMERIC_COLUMNS),
+            ("categorical", categorical, CATEGORICAL_COLUMNS),
+        ],
+        remainder="drop",
+    )
 
     model_cfg = config["model"]
     name = model_cfg["name"]

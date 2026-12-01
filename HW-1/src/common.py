@@ -14,11 +14,22 @@ ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
 TARGET = "income_gt_50k"
 
 NUMERIC_COLUMNS = [
-    "age", "fnlwgt", "education_num", "capital_gain", "capital_loss", "hours_per_week"
+    "age",
+    "fnlwgt",
+    "education_num",
+    "capital_gain",
+    "capital_loss",
+    "hours_per_week",
 ]
 CATEGORICAL_COLUMNS = [
-    "workclass", "education", "marital_status", "occupation", "relationship",
-    "race", "sex", "native_country"
+    "workclass",
+    "education",
+    "marital_status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native_country",
 ]
 FEATURE_COLUMNS = NUMERIC_COLUMNS + CATEGORICAL_COLUMNS
 
@@ -50,7 +61,9 @@ def file_sha256(path: str | Path) -> str:
 def write_json(payload: dict, path: str | Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
 
 
 def read_json(path: str | Path) -> dict:

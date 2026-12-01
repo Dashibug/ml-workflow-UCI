@@ -1,4 +1,5 @@
 """Evaluate a trained experiment on the untouched UCI test split."""
+
 from __future__ import annotations
 
 import argparse
@@ -12,8 +13,9 @@ from src.metrics import calculate_metrics
 from src.modeling import split_xy
 
 
-def evaluate(config_path: Path, *, data_dir: Path = PROCESSED_DIR,
-             artifacts_dir: Path = ARTIFACTS_DIR) -> dict:
+def evaluate(
+    config_path: Path, *, data_dir: Path = PROCESSED_DIR, artifacts_dir: Path = ARTIFACTS_DIR
+) -> dict:
     config = load_config(config_path)
     run_dir = artifacts_dir / config["experiment_name"]
     model_path = run_dir / "model.joblib"
@@ -26,14 +28,18 @@ def evaluate(config_path: Path, *, data_dir: Path = PROCESSED_DIR,
     test_df = pd.read_csv(test_path)
     x_test, y_test = split_xy(test_df)
     metrics = calculate_metrics(model, x_test, y_test)
-    metrics.update({
-        "experiment_name": config["experiment_name"],
-        "model_name": config["model"]["name"],
-        "split": "official_test",
-        "test_sha256": file_sha256(test_path),
-    })
+    metrics.update(
+        {
+            "experiment_name": config["experiment_name"],
+            "model_name": config["model"]["name"],
+            "split": "official_test",
+            "test_sha256": file_sha256(test_path),
+        }
+    )
     write_json(metrics, run_dir / "test_metrics.json")
-    print(f"Test {config['experiment_name']} — ROC-AUC={metrics['roc_auc']:.4f}, F1={metrics['f1']:.4f}")
+    print(
+        f"Test {config['experiment_name']} — ROC-AUC={metrics['roc_auc']:.4f}, F1={metrics['f1']:.4f}"
+    )
     print(f"Saved {run_dir / 'test_metrics.json'}")
     return metrics
 
