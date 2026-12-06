@@ -1,0 +1,9 @@
+# HW-3 MLflow local state / generated outputs
+HW-3/.mlflow/
+HW-3/.venv/
+HW-3/mlruns/
+HW-3/mlflow.db
+HW-3/.pytest_cache/
+
+/.mlflow/
+/.venv/

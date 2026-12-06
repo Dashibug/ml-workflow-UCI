@@ -1,0 +1,38 @@
+# All three runs train on the SAME fixed DVC data-v2 split.
+experiment_name: uci-adult-hw3
+random_state: 42
+data_version: data-v2
+expected_data:
+  train_sha256: 8f1fefcf0595dd363b0b4a89ae373f76cbe20eb7839827e87378fb8fcc11b9d2
+  val_sha256: daeb0e671f2fe64ff17458badcae3b21a905565229117e823bf34da115934a0b
+  test_sha256: e4a952e47649bf8dffaee6d6250d7f99d70a987a4533681ef191794208805ae1
+runs:
+  - name: 01_baseline_logreg
+    description: Linear baseline from HW-1.
+    model:
+      name: logistic_regression
+      params:
+        C: 1.0
+        max_iter: 1000
+        solver: lbfgs
+
+  - name: 02_histgb_hw1
+    description: Nonlinear gradient boosting with HW-1 parameters.
+    model:
+      name: hist_gradient_boosting
+      params:
+        max_iter: 150
+        learning_rate: 0.08
+        max_leaf_nodes: 31
+        l2_regularization: 0.1
+
+  - name: 03_histgb_regularized
+    description: Smaller trees and stronger regularization to reduce overfitting.
+    model:
+      name: hist_gradient_boosting
+      params:
+        max_iter: 250
+        learning_rate: 0.05
+        max_leaf_nodes: 15
+        min_samples_leaf: 40
+        l2_regularization: 1.0
