@@ -1,0 +1,30 @@
+# These stages are merged into the root dvc.yaml by install_pipeline.py.
+stages:
+  train_hw4:
+    desc: Train a HistGradientBoosting pipeline using the prepared UCI Adult data
+    cmd: python HW-4/src/train.py
+    deps:
+      - HW-4/src/train.py
+      - HW-2/src/common.py
+      - HW-2/src/modeling.py
+      - HW-2/data/processed
+    params:
+      - HW-4/configs/model.yaml:
+          - experiment_name
+          - random_state
+          - model
+    outs:
+      - HW-4/artifacts/train
+  evaluate_hw4:
+    desc: Evaluate the trained model on validation; keep the official test untouched
+    cmd: python HW-4/src/evaluate.py
+    deps:
+      - HW-4/src/evaluate.py
+      - HW-2/src/common.py
+      - HW-2/src/modeling.py
+      - HW-2/src/metrics.py
+      - HW-2/data/processed
+      - HW-4/artifacts/train
+    metrics:
+      - HW-4/metrics.json:
+          cache: false

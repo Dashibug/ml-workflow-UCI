@@ -51,3 +51,74 @@ stages:
       md5: c4ad588fa553e829c50a42eaaf9f0a2b.dir
       size: 5088574
       nfiles: 4
+  train_hw4:
+    cmd: python HW-4/src/train.py
+    deps:
+    - path: HW-2/data/processed
+      hash: md5
+      md5: c4ad588fa553e829c50a42eaaf9f0a2b.dir
+      size: 5088574
+      nfiles: 4
+    - path: HW-2/src/common.py
+      hash: md5
+      md5: 8cf4934f89cfb91f4325bbb537cfb977
+      size: 1972
+    - path: HW-2/src/modeling.py
+      hash: md5
+      md5: f580a72fff0fea77340cc216c0cb2a48
+      size: 1911
+    - path: HW-4/src/train.py
+      hash: md5
+      md5: e8909f9f254b3aa9343045687035cf5f
+      size: 2950
+    params:
+      HW-4/configs/model.yaml:
+        experiment_name: hw4_histgb
+        model:
+          name: hist_gradient_boosting
+          params:
+            max_iter: 150
+            learning_rate: 0.08
+            max_leaf_nodes: 15
+            l2_regularization: 0.1
+        random_state: 42
+    outs:
+    - path: HW-4/artifacts/train
+      hash: md5
+      md5: f77792239f6a5e0be754902b75e0b85d.dir
+      size: 298208
+      nfiles: 2
+  evaluate_hw4:
+    cmd: python HW-4/src/evaluate.py
+    deps:
+    - path: HW-2/data/processed
+      hash: md5
+      md5: c4ad588fa553e829c50a42eaaf9f0a2b.dir
+      size: 5088574
+      nfiles: 4
+    - path: HW-2/src/common.py
+      hash: md5
+      md5: 8cf4934f89cfb91f4325bbb537cfb977
+      size: 1972
+    - path: HW-2/src/metrics.py
+      hash: md5
+      md5: fdaecc883e7357d17b80d871f224f530
+      size: 1072
+    - path: HW-2/src/modeling.py
+      hash: md5
+      md5: f580a72fff0fea77340cc216c0cb2a48
+      size: 1911
+    - path: HW-4/artifacts/train
+      hash: md5
+      md5: f77792239f6a5e0be754902b75e0b85d.dir
+      size: 298208
+      nfiles: 2
+    - path: HW-4/src/evaluate.py
+      hash: md5
+      md5: 703ae6c3cee5997a6afe5aee0e625aa9
+      size: 2077
+    outs:
+    - path: HW-4/metrics.json
+      hash: md5
+      md5: 2810b7d0bd1f80e2dcb73cede7efd082
+      size: 199

@@ -1,0 +1,10 @@
+{
+  "n_train": 24420,
+  "n_val": 8141,
+  "val_accuracy": 0.873234,
+  "val_f1": 0.716015,
+  "val_log_loss": 0.277995,
+  "val_precision": 0.77718,
+  "val_recall": 0.663776,
+  "val_roc_auc": 0.928818
+}
