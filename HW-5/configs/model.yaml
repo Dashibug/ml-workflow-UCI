@@ -1,0 +1,15 @@
+experiment_name: hw5-uci-adult
+registry_name: uci-adult-hw5
+registry_version: '0.1.0'
+random_state: 42
+models:
+  - name: logistic_regression
+    params:
+      max_iter: 500
+      C: 1.0
+  - name: hist_gradient_boosting
+    params:
+      max_iter: 150
+      learning_rate: 0.08
+      max_leaf_nodes: 15
+      l2_regularization: 0.1

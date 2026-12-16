@@ -1,0 +1,56 @@
+image: python:3.11.8-slim
+
+stages:
+  - checks
+  - train
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never
+
+variables:
+  UV_CACHE_DIR: "$CI_PROJECT_DIR/.uv-cache"
+  UV_PYTHON_DOWNLOADS: "never"
+  OMP_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+
+default:
+  before_script:
+    - python -m pip install --disable-pip-version-check uv==0.10.0
+    - uv sync --project HW-5 --locked
+  cache:
+    key:
+      files:
+        - HW-5/uv.lock
+    paths:
+      - .uv-cache/
+
+lint:
+  stage: checks
+  script:
+    - uv run --project HW-5 --locked ruff check HW-5
+    - uv run --project HW-5 --locked ruff format --check HW-5
+
+test:
+  stage: checks
+  script:
+    - uv run --project HW-5 --locked python HW-5/prepare.py
+    - uv run --project HW-5 --locked python -m pytest -q HW-5/tests
+
+smoke-train:
+  stage: train
+  needs: [lint, test]
+  resource_group: hw5-model-release
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  script:
+    - uv run --project HW-5 --locked python HW-5/prepare.py
+    - uv run --project HW-5 --locked python HW-5/train.py
+  artifacts:
+    when: always
+    paths:
+      - HW-5/metrics.json
+    expire_in: 30 days
