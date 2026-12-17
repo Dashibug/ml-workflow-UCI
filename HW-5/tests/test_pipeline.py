@@ -44,4 +44,5 @@ def test_model_training_and_probabilities():
     assert np.isfinite(probabilities).all()
     assert ((probabilities >= 0) & (probabilities <= 1)).all()
     np.testing.assert_allclose(probabilities.sum(axis=1), 1.0)
-    assert roc_auc_score(y_val, probabilities[:, 1]) > 0.5
+    #assert roc_auc_score(y_val, probabilities[:, 1]) > 0.5
+    assert roc_auc_score(y_val, probabilities[:, 1]) > 1.0
