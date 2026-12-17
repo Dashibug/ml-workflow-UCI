@@ -44,8 +44,8 @@ CI сохраняет итоговый `HW-5/metrics.json` как artifact. Мо
 
 ## Ссылки
 
-- [Pipelines](https://gitlab.com/Dashibug/ml-workflow-UCI/-/pipelines) — после проверки добавьте в корневой README прямую ссылку на успешный pipeline.
+- [Pipelines](https://gitlab.com/Dashibug/ml-workflow-UCI/-/pipelines)
 - [Model experiments](https://gitlab.com/Dashibug/ml-workflow-UCI/-/ml/experiments)
 - [Model registry](https://gitlab.com/Dashibug/ml-workflow-UCI/-/ml/models)
 - [GitLab MLflow compatibility](https://docs.gitlab.com/user/project/ml/experiment_tracking/mlflow_client/)
-- [Отчёт](../reports/hw-5.md)
+- [Отчёт](../reports/HW-5.md)
